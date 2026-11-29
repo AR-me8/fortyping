@@ -1,0 +1,8 @@
+{
+  "name": "JCA Typing Studio",
+  "description": "JCA typing exam practice studio with 20 curated passages, live yellow/red passage highlighting with auto-scroll, real-time multiplayer friend challenges, and soft serve coin jar rewards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
