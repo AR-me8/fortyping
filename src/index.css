@@ -1,0 +1,222 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --border: #e2dfd7;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --rose: #e11d48;
+  --rose-hover: #be123c;
+  --amber: #d97706;
+  --amber-bg: #fffbeb;
+  --amber-border: #fde68a;
+  --emerald: #059669;
+  --red: #dc2626;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+html.dark {
+  --bg: #0f1115;
+  --surface: #171a21;
+  --surface-alt: #1e232d;
+  --border: #262b36;
+  --border-strong: #334155;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --rose: #f43f5e;
+  --rose-hover: #e11d48;
+  --amber: #fbbf24;
+  --amber-bg: rgba(120, 53, 15, 0.22);
+  --amber-border: rgba(180, 83, 9, 0.5);
+  --emerald: #10b981;
+  --red: #ef4444;
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-display { font-family: 'Fraunces', Georgia, serif; }
+.font-times-typing { font-family: 'Times New Roman', Times, serif; }
+.font-mono-typing { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.font-classic-typing { font-family: 'Courier New', Courier, monospace; }
+.font-serif-typing { font-family: 'Source Serif 4', Georgia, serif; }
+.font-sans-typing { font-family: 'Plus Jakarta Sans', sans-serif; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Live passage highlight tokens */
+.live-tok-done {
+  background-color: rgba(254, 240, 138, 0.42);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 1px 2px;
+}
+html.dark .live-tok-done {
+  background-color: rgba(234, 179, 8, 0.18);
+}
+
+.live-tok-active {
+  background-color: #fef08a;
+  color: #422006;
+  border-bottom: 2.5px solid #ca8a04;
+  border-radius: 5px;
+  padding: 1px 4px;
+  font-weight: 600;
+  box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.28);
+}
+html.dark .live-tok-active {
+  background-color: #ca8a04;
+  color: #fefce8;
+  border-bottom-color: #fde047;
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.35);
+}
+
+.live-tok-wrong {
+  background-color: #fecaca;
+  color: #7f1d1d;
+  border-bottom: 2px solid #dc2626;
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-weight: 600;
+}
+html.dark .live-tok-wrong {
+  background-color: rgba(220, 38, 38, 0.42);
+  color: #fee2e2;
+  border-bottom-color: #f87171;
+}
+
+.live-tok-active-wrong {
+  background-color: #fca5a5;
+  color: #7f1d1d;
+  border-bottom: 2.5px solid #b91c1c;
+  border-radius: 5px;
+  padding: 1px 4px;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.32);
+}
+html.dark .live-tok-active-wrong {
+  background-color: #dc2626;
+  color: #ffffff;
+  border-bottom-color: #fca5a5;
+  box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.4);
+}
+
+/* Results diff tokens */
+.tok-exact { background: rgba(16, 185, 129, 0.14); color: var(--text); padding: 1px 4px; border-radius: 4px; }
+.tok-orig-exact { color: var(--text); padding: 1px 2px; }
+.tok-half { background: #fef3c7; color: #78350f; border-bottom: 2px solid #d97706; padding: 1px 4px; border-radius: 4px; }
+.tok-full { background: #ffe4e6; color: #881337; border-bottom: 2px solid #e11d48; padding: 1px 4px; border-radius: 4px; }
+.tok-extra { background: #f3e8ff; color: #581c87; border-bottom: 2px solid #9333ea; text-decoration: line-through; padding: 1px 4px; border-radius: 4px; }
+.tok-omitted { background: #e0f2fe; color: #0c4a6e; border-bottom: 2px dashed #0284c7; padding: 1px 4px; border-radius: 4px; }
+.tok-untyped { color: var(--muted); opacity: 0.72; padding: 1px 2px; }
+
+html.dark .tok-half { background: rgba(180, 83, 9, 0.35); color: #fde68a; }
+html.dark .tok-full { background: rgba(190, 18, 60, 0.35); color: #fecdd3; }
+html.dark .tok-extra { background: rgba(126, 34, 206, 0.35); color: #e9d5ff; }
+html.dark .tok-omitted { background: rgba(3, 105, 161, 0.35); color: #bae6fd; }
+
+/* Coin jar & cone animations */
+.drop-coin {
+  position: absolute;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fef08a 0%, #fbbf24 58%, #d97706 100%);
+  border: 2px solid #92400e;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.75), 0 4px 10px rgba(180, 83, 9, 0.35);
+  color: #78350f;
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 35;
+  opacity: 0;
+  animation: coinDrop var(--drop-dur, 1.05s) cubic-bezier(0.32, 0, 0.75, 0.95) forwards;
+}
+.coin-sparkle {
+  position: absolute;
+  width: 34px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #fbbf24;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.7);
+  pointer-events: none;
+  z-index: 34;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+  animation: coinSplash 0.55s ease-out forwards;
+}
+.jar-bump {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: jarBump 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.coin-stack-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: coinStackPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.float-badge {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  background: var(--emerald);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  z-index: 36;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+  animation: floatUp 1.8s ease-out forwards;
+}
+@keyframes coinDrop {
+  0% { transform: translate(0, var(--drop-start-y, -48px)) rotateY(0deg) scale(0.7); opacity: 0; }
+  14% { opacity: 1; transform: translate(calc(var(--drift-x, 0px) * 0.25), calc(var(--drop-start-y, -48px) + 22px)) rotateY(90deg) scale(1); }
+  66% { transform: translate(var(--drift-x, 0px), var(--drop-end-y, 152px)) rotateY(var(--coin-spin, 540deg)) scale(1.06, 0.94); opacity: 1; }
+  80% { transform: translate(var(--drift-x, 0px), calc(var(--drop-end-y, 152px) - 20px)) rotateY(calc(var(--coin-spin, 540deg) + 60deg)) scale(1); opacity: 1; }
+  92% { transform: translate(var(--drift-x, 0px), var(--drop-end-y, 152px)) rotateY(calc(var(--coin-spin, 540deg) + 110deg)) scale(0.96); opacity: 1; }
+  100% { transform: translate(var(--drift-x, 0px), calc(var(--drop-end-y, 152px) + 4px)) rotateY(calc(var(--coin-spin, 540deg) + 140deg)) scale(0.65); opacity: 0; }
+}
+@keyframes coinSplash {
+  0% { transform: translate(-50%, -50%) scale(0.35); opacity: 0.95; }
+  100% { transform: translate(-50%, -50%) scale(1.7); opacity: 0; }
+}
+@keyframes jarBump {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(4px) scale(1.03, 0.97); }
+  75% { transform: translateY(-2px) scale(0.99, 1.01); }
+}
+@keyframes coinStackPop {
+  0% { transform: scale(0.4); opacity: 0; }
+  70% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes floatUp {
+  0% { transform: translateY(6px); opacity: 0; }
+  20% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-24px); opacity: 0; }
+}
+@keyframes conePop {
+  0%, 100% { transform: scale(1); }
+  45% { transform: translateY(-8px) scale(1.06); }
+}
+.cone-pop { animation: conePop 0.5s ease; }
